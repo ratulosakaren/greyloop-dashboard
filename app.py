@@ -287,8 +287,10 @@ def live_dashboard() -> None:
         st.plotly_chart(flow_chart(df), width="stretch", key="chart_flow", config={"displayModeBar": False})
 
     suffix = f" · {note}" if note else ""
-    st.markdown(f'<div class="gl-foot">Sumber: {source}{suffix} · diperbarui {datetime.now():%H:%M:%S}</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="gl-foot">Sumber: {source}{suffix} · Data terbaru: {latest["timestamp"]} · diperbarui {datetime.now():%H:%M:%S}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 live_dashboard()
