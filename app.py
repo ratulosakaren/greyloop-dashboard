@@ -288,7 +288,7 @@ def live_dashboard() -> None:
 
     suffix = f" · {note}" if note else ""
     st.markdown(
-        f'<div class="gl-foot">Sumber: {source}{suffix} · Data terbaru: {latest["timestamp"]} · diperbarui {datetime.now():%H:%M:%S}</div>',
+        f'<div class="gl-foot">Sumber: {source}{suffix} · Data terbaru: {df["timestamp"].iloc[-1]} · diperbarui {datetime.now():%H:%M:%S}</div>',
         unsafe_allow_html=True,
     )
 
